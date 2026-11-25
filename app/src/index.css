@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Spawnr dark console palette (dark-led, single theme) */
+    --background: 240 4% 4%;            /* #0A0A0B */
+    --foreground: 60 5% 96%;
+    --card: 240 4% 7%;
+    --card-foreground: 60 5% 96%;
+    --popover: 240 5% 8%;
+    --popover-foreground: 60 5% 96%;
+    --primary: 82 98% 71%;              /* lime #C9FE6E */
+    --primary-foreground: 240 4% 4%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 60 5% 96%;
+    --muted: 240 4% 11%;
+    --muted-foreground: 240 2% 58%;
+    --accent: 240 4% 13%;
+    --accent-foreground: 60 5% 96%;
+    --destructive: 0 91% 71%;
+    --destructive-foreground: 240 4% 4%;
+    --border: 240 4% 14%;
+    --input: 240 4% 16%;
+    --ring: 82 98% 71%;
+    --radius: 0.375rem;
+    --sidebar-background: 240 5% 6%;
+    --sidebar-foreground: 240 3% 70%;
+    --sidebar-primary: 82 98% 71%;
+    --sidebar-primary-foreground: 240 4% 4%;
+    --sidebar-accent: 240 4% 11%;
+    --sidebar-accent-foreground: 60 5% 96%;
+    --sidebar-border: 240 4% 13%;
+    --sidebar-ring: 82 98% 71%;
+
+    /* Environment status ramp — derived from the accent temperature */
+    --status-ready: 152 73% 52%;        /* mint green */
+    --status-provisioning: 43 96% 56%;  /* amber */
+    --status-queued: 187 86% 53%;       /* cyan */
+    --status-failed: 0 91% 71%;         /* red */
+    --status-expired: 240 3% 55%;       /* neutral grey */
+    --status-destroyed: 240 3% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+  /* Thin themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.7);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Uppercase mono micro-label used for section headers / table labels */
+  .label-mono {
+    @apply font-mono text-[11px] font-medium uppercase;
+    letter-spacing: 0.14em;
+    color: hsl(var(--muted-foreground));
+  }
+  /* Radar-node status dot with glow pulse for live states */
+  .status-dot {
+    position: relative;
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+  .status-dot[data-pulse="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    animation: radar-pulse 1.6s ease-in-out infinite;
+  }
+  /* Hairline panel */
+  .panel {
+    @apply rounded-md border border-border bg-card;
+  }
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot[data-pulse="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

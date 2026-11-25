@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: spawnr-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: spawnr
+      POSTGRES_PASSWORD: spawnr
+      POSTGRES_DB: spawnr
+    ports:
+      - "5432:5432"
+    volumes:
+      - spawnr-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spawnr -d spawnr"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  spawnr-pgdata:
