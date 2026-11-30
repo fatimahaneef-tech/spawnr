@@ -9,7 +9,7 @@ export const SPAWNR_TOKEN_KEY = "spawnr_token";
 
 // Empty means same-origin /api (recommended for production behind a reverse proxy).
 // Never default a deployed browser to localhost:4000.
-const BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\\/$/, "");
+const BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export function getToken(): string | null {
   return localStorage.getItem(SPAWNR_TOKEN_KEY);
